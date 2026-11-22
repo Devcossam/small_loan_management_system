@@ -9,12 +9,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #333;
+    background-color: #fff;
     padding: 15px 30px;
 }
 
 .logo {
-    color: #fff;
+    color: #333;
     font-size: 24px;
     font-weight: bold;
 }
@@ -29,7 +29,7 @@
 }
 
 .nav-links a {
-    color: #fff;
+    /* color: #333; */
     text-decoration: none;
     font-size: 16px;
     padding: 8px 12px;
@@ -43,4 +43,69 @@
 
 .nav-links a.active {
     background-color: #04AA6D;
+}
+
+.nav-links a.login-btn  {
+    background-color: #146cdf;
+    color: #fff;
+    border-radius: 20px;
+}
+
+.nav-links a.signup-btn  {
+    background-color: #146cdf;
+    color: #fff;
+    border-radius: 20px;
+}
+
+.nav-links a.login-btn:hover{
+    background-color: #333;
+}
+
+.nav-links a.signup-btn:hover {
+    background-color: #333;
+}
+
+.welcome-message {
+    color: #fff;
+    background-color: #555;
+    text-align: center;
+    padding: 100px;
+}
+
+.purpose-message {
+    text-align: center;
+    padding: 100px;
+}
+
+.purpose-message h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.services {
+    text-align: center;
+    background-color: #555;
+    padding: 100px;
+}
+
+.services h2 {
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.interest-rates {
+    text-align: center;
+    padding: 100px;
+}
+
+.interest-rates h2 {
+    margin-bottom: 20px;
+}
+
+.footer {
+    text-align: center;
+    background-color: #555;
+    color: #fff;
+    font-weight: bold;
+    padding: 20px;
 }
