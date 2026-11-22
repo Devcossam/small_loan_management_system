@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang='en-US'>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <meta name="Developer" content="Cossam Soko">
+        <meta http-equiv="refresh" content="10">
+        <title>
+            {% block title %}
+                default title
+            {% endblock %}
+        </title>
+        <link rel="stylesheet" href="{% static 'base.css' %}">
+        {% block extra_css %}
+
+        {% endblock %}
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="logo">BwenziPay</div>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'home' %}#purpose">Purpose</a></li>
+                <li><a href="{% url 'home' %}#services">Services</a></li>
+                <li><a href="{% url 'home' %}#interest-rates">Rates</a></li>
+                <li><a href="{% url 'login' %}" class="login-btn">Login</a></li>
+                <li><a href="{% url 'signup' %}" class="signup-btn">Signup</a></li>
+            </ul>           
+        </nav>
+        {% block content %}
+
+        {% endblock %}
+    </body>
