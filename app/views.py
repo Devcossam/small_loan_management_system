@@ -11,6 +11,19 @@ def home(request):
     return HttpResponse(template.render())
 
 
+def signup(request):
+    """Render the signup page"""
+    template = loader.get_template('signuppage.html')
+
+    return HttpResponse(template.render())
+
+
+def login(request):
+    """Render the login page"""
+    template = loader.get_template('loginpage.html')
+
+    return HttpResponse(template.render())
+
 
 def testing(request):
     """testing view"""
