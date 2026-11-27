@@ -64,3 +64,11 @@
 .nav-links a.signup-btn:hover {
     background-color: #333;
 }
+
+.footer {
+    text-align: center;
+    background-color: #555;
+    color: #fff;
+    font-weight: bold;
+    padding: 20px;
+}
