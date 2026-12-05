@@ -44,9 +44,7 @@ def login_view(request):
         password = request.POST.get('password')
 
         # Check if the entered credntials match the credentials in the database
-        print('form data recieved',username,password)
         user = authenticate(request,username=username,password=password)
-        print('User found', user)
 
         # did we find a matching user
         if user is not None:
