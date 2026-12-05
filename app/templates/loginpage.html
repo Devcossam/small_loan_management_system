@@ -8,26 +8,27 @@
 {% endblock %}
 
 {% block extra_css  %}
-    <link rel="stylesheet" href="{% static 'login.css' %}">
+    <!-- <link rel="stylesheet" href="{% static 'login.css' %}"> -->
 {% endblock %}
 
 {% block content %}
-    <div class="container">
-        <div class="div1">
-            <h1>Together we are bwenzipay</h1>
-            <h2>Making the management of loans easy</h2>
-        </div>
+    <div class="container">       
         <div class="div2">
-            <form action="">
-                <label for="username">Username: </label><br>
-                <input type="text" id="username" name="username"><br>
-                <label for="Password">Password: </label><br>
-                <input type="password" id="password" name="password"><br>
-                <p></p>
-                <input type="submit" value="login" class="login-btn">
-                <p></p>
-                <p>Dont have an Account? <a href="{% url 'signup' %}">Signup</a></p>
+            <h2>Login Into your Account</h2>
+
+            {% for message in messages %}
+                <p style="color:red">{{ message }}</p>
+            {% endfor%}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <input type="text" name="username" placeholder="Enter Username" required><br><br>
+                <input type="password" name="password" placeholder="Enter Password" required><br><br>
+
+                <button type="submit">Login</button>
             </form>
+            <p>Dont have an Account? <a href="{% url 'signup' %}">Signup</a></p>
         </div>
     </div>
 {% endblock %}
