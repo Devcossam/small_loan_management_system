@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <ul>
+            <li><a href="{% url 'logout' %}">logout</a></li>
+        </ul>
+        <p>Welcome to the admin user interface</p>
+        <p><a href="#">Capital k</a></p>
+        <p><a href="#">Used k</a></p>
+        <p><a href="#">Balance k</a></p>
+        <p><a href="#">Profits</a></p>
+        <p><a href="#">Customers</a></p>
+        <p><a href="#">Total loans</a></p>
+        <p><a href="#">Paid</a></p>
+        <p><a href="#">Pending</a></p>
+        <p><a href="#">Overdue Payments</a></p>
+        <form action="">
+            <input type="search" id="search" name="search" placeholder="search by Username"><br><br>
+            <input type="button" value="search">
+        </form>   
+        <ul>
+            {% for loan in loans %}
+                <li>Customer Name: {{ loan.customer_name }} Loan Amount k{{ loan.loan_amount }} Created On: {{ loan.created_on_date }}</li>
+            {% endfor %}
+        </ul>
+    </body>
+</html>

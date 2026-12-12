@@ -48,10 +48,17 @@ def login_view(request):
 
         # did we find a matching user
         if user is not None:
-
-            # if yes then hand them there room key (creates a session cookie)
-            login(request,user)
-            return redirect('dashboard')
+            # check is user is admin or normal user 
+            if user.is_superuser:
+                # if yes hand them there room key (creates a session cookie)
+                login(request,user)
+                print('logged in as an admin user')
+                return redirect('admin_dashboard')
+            else:
+                # if yes then hand them there room key (creates a session cookie)
+                login(request,user)
+                print('logged in as a normal user ')
+                return redirect('dashboard')
         else:
             # if no user was found, show an error
             messages.error(request,'Wrong username or password.')
@@ -59,20 +66,29 @@ def login_view(request):
     return render(request,'loginpage.html')
 
 
-# DASHBOARD LOGIC
+# NORMAL USER DASHBOARD LOGIC
 @login_required(login_url='login')
 def dashboard_view(request):
     return render(request,'dashboard.html')
+
+#ADMIN USER DASHBOARD LOGIC
+@login_required(login_url='login')
+def admin_dashboard_view(request):
+    loans = Loan.objects.all().values()
+    context = {
+        "loans": loans
+    }
+    return render(request,'admin_dashboard.html',context)
 
 # LOGOUT LOGIC 
 def logout_view(request):
 
     # destroys the session cookie
-    logout(request,user)
+    logout(request)
+    print("logged out successfully.")
     return redirect('login')
 
-
-
+# TESTING LOGIC
 def testing(request):
     """testing view"""
     template = loader.get_template('testing.html')
